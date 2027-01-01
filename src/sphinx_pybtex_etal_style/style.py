@@ -74,12 +74,12 @@ class UnsrtEtAl(UnsrtStyle):
 
     def format_eprint(self, e: Entry) -> Node:
         if e.fields is None or "doi" in e.fields:
-            return ""  # ty:ignore[invalid-return-type]
+            return ""  # ty:ignore[invalid-explicit-return]
         return super().format_eprint(e)
 
     def format_url(self, e: Entry) -> Node:  # ruff: ignore[unused-self]
         if e.fields is None or "doi" in e.fields or "eprint" in e.fields:
-            return ""  # ty:ignore[invalid-return-type]
+            return ""  # ty:ignore[invalid-explicit-return]
         return words[
             href[
                 field("url", raw=True),
