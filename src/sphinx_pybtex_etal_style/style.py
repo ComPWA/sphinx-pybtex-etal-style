@@ -66,7 +66,7 @@ class UnsrtEtAl(UnsrtStyle):
     def __init__(self) -> None:
         super().__init__(abbreviate_names=True)
 
-    def format_names(self, role: Entry, as_sentence: bool = True) -> Node:  # ruff: ignore[no-self-use]
+    def format_names(self, role: Entry, as_sentence: bool = True) -> Node:  # ruff: ignore[unused-self]
         formatted_names = names(role, sep=", ", sep2=" and ", last_sep=", and ")
         if as_sentence:
             return sentence[formatted_names]
@@ -74,12 +74,12 @@ class UnsrtEtAl(UnsrtStyle):
 
     def format_eprint(self, e: Entry) -> Node:
         if e.fields is None or "doi" in e.fields:
-            return ""  # ty:ignore[invalid-return-type]
+            return ""  # ty:ignore[invalid-explicit-return]
         return super().format_eprint(e)
 
-    def format_url(self, e: Entry) -> Node:  # ruff: ignore[no-self-use]
+    def format_url(self, e: Entry) -> Node:  # ruff: ignore[unused-self]
         if e.fields is None or "doi" in e.fields or "eprint" in e.fields:
-            return ""  # ty:ignore[invalid-return-type]
+            return ""  # ty:ignore[invalid-explicit-return]
         return words[
             href[
                 field("url", raw=True),
@@ -87,7 +87,7 @@ class UnsrtEtAl(UnsrtStyle):
             ]
         ]
 
-    def format_isbn(self, e: Entry) -> Node:  # ruff: ignore[unused-method-argument]
+    def format_isbn(self, e: Entry) -> Node:  # ruff: ignore[unused-method-parameter]
         raw_isbn = field("isbn", raw=True, apply_func=remove_dashes_and_spaces)
         if self.isbn_resolver == "bookfinder":
             url = join[

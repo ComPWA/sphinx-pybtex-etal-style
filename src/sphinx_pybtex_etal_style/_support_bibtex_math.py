@@ -19,11 +19,11 @@ from pybtex.scanner import Literal, PybtexSyntaxError
 
 
 @classmethod
-def patch_from_latex(cls, latex: str) -> LaTeXMathParser:  # ruff: ignore[unused-function-argument]
+def patch_from_latex(cls, latex: str) -> LaTeXMathParser:  # ruff: ignore[unused-function-parameter]
     return LaTeXMathParser(codecs.decode(latex, "ulatex")).parse()  # ty:ignore[no-matching-overload]
 
 
-def patch_format_math(self, text: list[Text]) -> list[docutils.nodes.math]:  # ruff: ignore[unused-function-argument]
+def patch_format_math(self, text: list[Text]) -> list[docutils.nodes.math]:  # ruff: ignore[unused-function-parameter]
     return [docutils.nodes.math("", "", *text)]
 
 
